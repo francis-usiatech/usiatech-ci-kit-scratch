@@ -1,0 +1,21 @@
+{
+  "git": {
+    "baseBranch": "develop",
+    "releaseBranch": "main"
+  },
+  "verify": [
+    {
+      "name": "build",
+      "run": "npm run build"
+    }
+  ],
+  "verifyConditional": [
+    {
+      "name": "suite",
+      "run": "node --test suite/a.test.mjs",
+      "when": [
+        "suite/"
+      ]
+    }
+  ]
+}
