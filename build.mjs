@@ -1,4 +1,4 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import isNumber from 'is-number'
-mkdirSync('.turbo', { recursive: true })
-writeFileSync('.turbo/build.txt', String(isNumber(1)))
+mkdirSync('.next/cache', { recursive: true })
+writeFileSync('.next/cache/build.txt', String(isNumber(1)))
