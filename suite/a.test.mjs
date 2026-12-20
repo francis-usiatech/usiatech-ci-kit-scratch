@@ -1,3 +1,6 @@
 import { it } from 'node:test'
-it('passes', () => {})
-it('also passes', () => {})
+import assert from 'node:assert/strict'
+
+it('adds', () => {
+  assert.equal(1 + 1, 2)
+})
