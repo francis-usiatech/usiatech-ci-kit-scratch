@@ -84,9 +84,17 @@ jobs:
 
   verify-gate:
     needs: ci-plan
+    # Never skipped for a failed plan: on a PR that upgrades the kit, the base branch's older gate accepts a skipped
+    # verify-gate, so this job has to fail itself.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - name: Require the CI plan
+        if: needs.ci-plan.result != 'success'
+        run: |
+          echo "::error::The ci-plan job did not succeed, so the suites to run are unknown."
+          exit 1
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
@@ -119,7 +127,7 @@ jobs:
             ~/.local/share/pnpm/store
           key: ${{ runner.os }}-store-${{ hashFiles('package-lock.json', 'pnpm-lock.yaml') }}
           restore-keys: ${{ runner.os }}-store-
-      # The folders in .claude/engineering.json "ci.cachePaths" (default .next/cache and .turbo).
+      # The folders in .claude/engineering.json "ci.cachePaths" (default .next/cache).
       - name: Cache build output
         if: needs.ci-plan.outputs.cache_paths != ''
         uses: actions/cache@v4
@@ -190,7 +198,7 @@ jobs:
             ~/.local/share/pnpm/store
           key: ${{ runner.os }}-store-${{ hashFiles('package-lock.json', 'pnpm-lock.yaml') }}
           restore-keys: ${{ runner.os }}-store-
-      # The folders in .claude/engineering.json "ci.cachePaths" (default .next/cache and .turbo).
+      # The folders in .claude/engineering.json "ci.cachePaths" (default .next/cache).
       - name: Cache build output
         if: needs.ci-plan.outputs.cache_paths != ''
         uses: actions/cache@v4
