@@ -11,7 +11,8 @@ import { skipReason } from './verify-select.mjs'
 import { isPathPrefix, isPlainObject } from './governance-rules.mjs'
 import { isMainModule } from './main-module.mjs'
 
-const DEFAULT_CACHE_PATHS = ['.next/cache', '.turbo']
+// Not .turbo: its stored task results are replayed, so one commit of a PR could leave a "pass" for the next.
+const DEFAULT_CACHE_PATHS = ['.next/cache']
 
 const cachePathsOf = (cfg) => {
   const paths = isPlainObject(cfg.ci) && 'cachePaths' in cfg.ci ? cfg.ci.cachePaths : DEFAULT_CACHE_PATHS
